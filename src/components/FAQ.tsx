@@ -23,6 +23,19 @@ export default function FAQ() {
 
   const faqs: FAQItem[] = [
     {
+      question: "What is Launch Safe on Solana (LaunchSafeOnSolana / LSOS)?",
+      answer: (
+        <div className="space-y-3">
+          <p>
+            <strong className="text-white">Launch Safe on Solana (LaunchSafeOnSolana / LSOS)</strong> is an anti-MEV Solana token launchpad launching on Mainnet on <strong className="text-solana-cyan">February 1, 2027</strong> at <strong className="text-white">launchsafeonsolana.com</strong>.
+          </p>
+          <p>
+            It combines private Jito validator bundles, programmatic Streamflow liquidity and team locks, standalone 0.175% AMM pools, and on-chain Anti-Clone Ticker Protection so teams and communities can launch safely without sniper bots or rug-pull vectors.
+          </p>
+        </div>
+      ),
+    },
+    {
       question: "Can a fair launch or presale be created without agreeing to the terms and conditions?",
       answer: (
         <div className="space-y-3">

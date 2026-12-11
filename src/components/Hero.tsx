@@ -90,7 +90,8 @@ export default function Hero({ onOpenModal }: HeroProps) {
 
             {/* Subtext */}
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg gsap-reveal-title">
-              The next-generation sovereign launchpad built with{" "}
+              <strong className="text-white">Launch Safe on Solana (LSOS)</strong> at{" "}
+              <span className="text-white/90">launchsafeonsolana.com</span> is the next-generation sovereign launchpad built with{" "}
               <strong className="text-white">standalone liquidity pools (0.175% fee)</strong>,{" "}
               <strong className="text-white">private Jito validator bundles</strong>, and{" "}
               <strong className="text-white">programmatic Streamflow locks</strong>. Zero upfront platform costs, and zero bot sniping at block zero.

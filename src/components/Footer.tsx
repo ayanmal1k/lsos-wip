@@ -173,7 +173,7 @@ export default function Footer() {
           </p>
 
           <div className="mt-6 flex flex-col justify-between gap-4 font-mono text-[11px] text-white/40 sm:flex-row">
-            <span>© 2026-2027 Launch Safe on Solana (LSOS). All rights reserved.</span>
+            <span>© 2026-2027 Launch Safe on Solana (LaunchSafeOnSolana • LSOS) — launchsafeonsolana.com</span>
             <span className="text-solana-cyan">Engineered on Solana</span>
           </div>
         </div>
