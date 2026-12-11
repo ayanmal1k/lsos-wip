@@ -24,10 +24,10 @@ export default function GenesisOffer({ onOpenModal }: GenesisOfferProps) {
   return (
     <section id="genesis-offer" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background Watermark of Official LSOS Logo */}
-      <div className="pointer-events-none absolute right-[-5%] top-1/4 z-0 h-[600px] w-[600px] opacity-[0.03] blur-[1px] select-none">
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-5%] top-1/4 z-0 h-[600px] w-[600px] opacity-[0.03] blur-[1px] select-none">
         <Image
           src="/lsos-svg-icon-acc.svg"
-          alt=""
+          alt="Launch Safe on Solana (LSOS) Genesis offer watermark"
           fill
           className="object-contain"
         />

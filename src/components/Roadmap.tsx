@@ -58,10 +58,10 @@ export default function Roadmap() {
   return (
     <section id="roadmap" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background Watermark */}
-      <div className="pointer-events-none absolute right-[-5%] bottom-10 z-0 h-[450px] w-[450px] opacity-[0.03] blur-[1px] select-none">
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-5%] bottom-10 z-0 h-[450px] w-[450px] opacity-[0.03] blur-[1px] select-none">
         <Image
           src="/lsos-svg-icon-acc.svg"
-          alt=""
+          alt="Launch Safe on Solana (LSOS) roadmap emblem watermark"
           fill
           className="object-contain"
         />
