@@ -15,10 +15,10 @@ export default function ArchitectureBento() {
   return (
     <section id="architecture" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background Watermark */}
-      <div className="pointer-events-none absolute -left-20 top-1/3 z-0 h-[500px] w-[500px] opacity-[0.03] blur-[1px] select-none">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-20 top-1/3 z-0 h-[500px] w-[500px] opacity-[0.03] blur-[1px] select-none">
         <Image
           src="/lsos-svg-icon-acc.svg"
-          alt=""
+          alt="Launch Safe on Solana (LSOS) protocol emblem watermark"
           fill
           className="object-contain"
         />
