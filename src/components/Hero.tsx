@@ -54,10 +54,10 @@ export default function Hero({ onOpenModal }: HeroProps) {
   return (
     <section className="relative overflow-hidden pt-8 pb-20 md:pt-16 md:pb-28">
       {/* Ambient Large Floating LSOS Vector Watermark in Background */}
-      <div className="pointer-events-none absolute -left-24 top-10 z-0 h-[450px] w-[450px] opacity-[0.035] blur-[1px] select-none">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 z-0 h-[450px] w-[450px] opacity-[0.035] blur-[1px] select-none">
         <Image
           src="/lsos-svg-icon-acc.svg"
-          alt=""
+          alt="Launch Safe on Solana (LSOS) hero background emblem"
           fill
           className="object-contain"
           priority
