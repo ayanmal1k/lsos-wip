@@ -42,10 +42,9 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://launchsafeonsolana.com"),
   applicationName: "Launch Safe on Solana",
-  title:
-    "Launch Safe on Solana (LSOS) — LaunchSafeOnSolana | Anti-MEV Solana Launchpad",
+  title: "Launch Safe on Solana (LSOS) | LaunchSafeOnSolana",
   description:
-    "Official Launch Safe on Solana (LaunchSafeOnSolana / LSOS) coming soon portal at launchsafeonsolana.com. Sovereign anti-MEV Solana launchpad with standalone 0.175% pools, private Jito validator bundles, programmatic Streamflow locks, and the $7,500 Genesis Founder Utility Suite. Launching February 1, 2027.",
+    "Launch Safe on Solana (LaunchSafeOnSolana / LSOS) — Anti-MEV Solana launchpad with 0.175% pools, Jito bundles & Streamflow locks. Live Feb 1, 2027.",
   keywords: [
     "Launch Safe on Solana",
     "launchsafeonsolana",
