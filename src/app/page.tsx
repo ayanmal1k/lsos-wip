@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandMarquee from "@/components/BrandMarquee";
 import GenesisOffer from "@/components/GenesisOffer";
-import ArchitectureBento from "@/components/ArchitectureBento";
+import ProtocolScroll from "@/components/ProtocolScroll";
 import SafetyVerifier from "@/components/SafetyVerifier";
 import FeeCalculator from "@/components/FeeCalculator";
 import ComparisonMatrix from "@/components/ComparisonMatrix";
@@ -27,8 +27,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero onOpenModal={() => setIsModalOpen(true)} />
         <BrandMarquee />
+        <ProtocolScroll />
         <GenesisOffer onOpenModal={() => setIsModalOpen(true)} />
-        <ArchitectureBento />
         <SafetyVerifier />
         <FeeCalculator />
         <ComparisonMatrix />
@@ -36,7 +36,7 @@ export default function Home() {
         <FAQ />
       </main>
 
-      <Footer />
+      <Footer onOpenModal={() => setIsModalOpen(true)} />
 
       <ApplicationModal
         isOpen={isModalOpen}

@@ -9,8 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#040407",
-        foreground: "#f5f5f7",
+        background: "#050507",
+        foreground: "#f4f4f6",
+        ink: {
+          950: "#050507",
+          900: "#0a0b0f",
+          850: "#0f1016",
+          800: "#15161e",
+          700: "#1f2029",
+        },
+        safe: "#3ee8a6",
+        risk: "#ff5d6c",
         surface: {
           subtle: "#08080d",
           card: "#0d0d15",
@@ -26,8 +35,9 @@ const config: Config = {
       },
       fontFamily: {
         lsos: ["var(--font-lsos-tech)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
-        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       backgroundImage: {
         "solana-gradient": "linear-gradient(135deg, #00f4fd 0%, #0569ff 36%, #5922f6 72%, #db15f2 100%)",

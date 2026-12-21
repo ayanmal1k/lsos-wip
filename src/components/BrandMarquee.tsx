@@ -1,47 +1,51 @@
-"use client";
+import React from "react";
+import { SolanaLogo, UsdcLogo, BaseLogo, BnbLogo } from "./ChainLogos";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
-import { gsap } from "gsap";
+const items = [
+  "0.175% standalone pools",
+  "Private Jito validator bundles",
+  "70% of LP locked forever",
+  "Softcap checked on day 7",
+  "Fee tokens locked 1 year",
+  "Anti-clone ticker registry",
+  "LOGOS",
+];
 
 export default function BrandMarquee() {
-  const marqueeRef = useRef<HTMLDivElement>(null);
-
-  const marqueeItems = [
-    "LAUNCH SAFE ON SOLANA",
-    "0.175% STANDALONE POOLS",
-    "PRIVATE JITO VALIDATOR BUNDLES",
-    "STREAMFLOW 70% PERMANENT LOCKS",
-    "ANCHOR PDA NON-CUSTODIAL REFUND",
-    "FIRST 10 GENESIS PARTNERS ($7,500 SUITE)",
-    "24H TRENDING ON LSOS DEX",
-  ];
-
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-[#06060c] py-4 [touch-action:pan-y]">
-      {/* Ambient Glow behind Marquee */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-solana-cyan/5 via-solana-violet/5 to-solana-magenta/5" />
-
-      {/* Infinite Scrolling Track */}
-      <div className="flex w-max animate-[marquee_35s_linear_infinite] items-center gap-10 whitespace-nowrap">
-        {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-          <div key={idx} className="flex items-center gap-5">
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] p-1 shadow-sm shadow-solana-cyan/20">
-              <Image
-                src="/lsos-svg-icon-acc.svg"
-                alt="LSOS"
-                width={22}
-                height={22}
-                className="transition-transform duration-300 hover:rotate-12"
-              />
-            </div>
-            <span className="font-lsos text-sm tracking-[0.16em] text-white/80 transition-colors hover:text-white">
-              {item}
-            </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-solana-magenta shadow-[0_0_6px_#db15f2]" />
+    <div className="relative overflow-hidden py-7 [touch-action:pan-y]" aria-label="Protocol summary">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="mq-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#00f4fd" />
+            <stop offset="1" stopColor="#db15f2" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
+        {[...items, ...items].map((item, i) => (
+          <div key={i} className="flex items-center gap-10" aria-hidden={i >= items.length}>
+            {item === "LOGOS" ? (
+              <span className="flex items-center gap-4">
+                <span className="flex -space-x-2">
+                  <SolanaLogo size={40} className="rounded-full bg-black p-1.5 ring-2 ring-ink-950" />
+                  <UsdcLogo size={40} className="rounded-full ring-2 ring-ink-950" />
+                  <BaseLogo size={40} className="rounded-full ring-2 ring-ink-950" />
+                  <BnbLogo size={40} className="rounded-full ring-2 ring-ink-950" />
+                </span>
+                <span className="display-md text-[clamp(1.6rem,3vw,2.4rem)] text-white/85">SOL · USDC · Base · BNB Chain</span>
+              </span>
+            ) : (
+              <span className="display-md text-[clamp(1.6rem,3vw,2.4rem)] text-white/85">{item}</span>
+            )}
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M7 0 8.6 5.4 14 7 8.6 8.6 7 14 5.4 8.6 0 7 5.4 5.4Z" fill="url(#mq-g)" />
+            </svg>
           </div>
         ))}
       </div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-ink-950 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-ink-950 to-transparent" />
     </div>
   );
 }

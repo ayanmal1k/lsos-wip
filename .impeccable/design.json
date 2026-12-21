@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T16:20:36.344930+00:00",
+  "title": "Design System: Launch Safe on Solana (LSOS)",
+  "extensions": {
+    "colorMeta": {
+      "ink-950": {
+        "role": "neutral",
+        "displayName": "Ink 950",
+        "canonical": "#050507",
+        "tonalRamp": [
+          "#1e1e20",
+          "#3c3c3e",
+          "#5a5a5b",
+          "#787879",
+          "#969697",
+          "#b4b4b5",
+          "#d2d2d2",
+          "#f0f0f0"
+        ]
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Ink 900",
+        "canonical": "#0a0b0f",
+        "tonalRamp": [
+          "#222327",
+          "#404144",
+          "#5d5e61",
+          "#7b7b7d",
+          "#98999a",
+          "#b6b6b7",
+          "#d3d3d4",
+          "#f0f0f1"
+        ]
+      },
+      "ink-850": {
+        "role": "neutral",
+        "displayName": "Ink 850",
+        "canonical": "#0f1016",
+        "tonalRamp": [
+          "#27282d",
+          "#444549",
+          "#616165",
+          "#7d7e81",
+          "#9a9b9d",
+          "#b7b7b9",
+          "#d4d4d5",
+          "#f1f1f1"
+        ]
+      },
+      "ink-800": {
+        "role": "neutral",
+        "displayName": "Ink 800",
+        "canonical": "#15161e",
+        "tonalRamp": [
+          "#2c2d34",
+          "#484950",
+          "#65656a",
+          "#818186",
+          "#9d9da0",
+          "#b9b9bc",
+          "#d5d5d6",
+          "#f1f1f2"
+        ]
+      },
+      "ink-700": {
+        "role": "neutral",
+        "displayName": "Ink 700",
+        "canonical": "#1f2029",
+        "tonalRamp": [
+          "#35363e",
+          "#505158",
+          "#6b6c72",
+          "#86878b",
+          "#a1a1a5",
+          "#bcbcbf",
+          "#d7d7d8",
+          "#f2f2f2"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "canonical": "#f4f4f6",
+        "tonalRamp": [
+          "#f5f5f7",
+          "#f6f6f8",
+          "#f8f8f9",
+          "#f9f9fa",
+          "#fafafb",
+          "#fcfcfc",
+          "#fdfdfd",
+          "#fefefe"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "solana-cyan": {
+        "role": "primary",
+        "displayName": "Solana Cyan",
+        "canonical": "#00f4fd",
+        "tonalRamp": [
+          "#1af5fd",
+          "#38f6fd",
+          "#57f8fe",
+          "#75f9fe",
+          "#94fafe",
+          "#b2fcfe",
+          "#d1fdff",
+          "#f0feff"
+        ]
+      },
+      "solana-blue": {
+        "role": "primary",
+        "displayName": "Solana Blue",
+        "canonical": "#0569ff",
+        "tonalRamp": [
+          "#1e78ff",
+          "#3c8aff",
+          "#5a9cff",
+          "#78aeff",
+          "#96c0ff",
+          "#b4d2ff",
+          "#d2e4ff",
+          "#f0f6ff"
+        ]
+      },
+      "solana-violet": {
+        "role": "primary",
+        "displayName": "Solana Violet",
+        "canonical": "#5922f6",
+        "tonalRamp": [
+          "#6a38f7",
+          "#7e53f8",
+          "#916df9",
+          "#a588fa",
+          "#b9a2fb",
+          "#cdbdfc",
+          "#e1d7fd",
+          "#f5f2fe"
+        ]
+      },
+      "solana-magenta": {
+        "role": "primary",
+        "displayName": "Solana Magenta",
+        "canonical": "#db15f2",
+        "tonalRamp": [
+          "#df2cf3",
+          "#e348f5",
+          "#e765f6",
+          "#ec81f8",
+          "#f09dfa",
+          "#f4b9fb",
+          "#f9d5fd",
+          "#fdf1fe"
+        ]
+      },
+      "safe": {
+        "role": "semantic",
+        "displayName": "Safe",
+        "canonical": "#3ee8a6",
+        "tonalRamp": [
+          "#51eaaf",
+          "#68edba",
+          "#80f0c4",
+          "#97f3cf",
+          "#aef5da",
+          "#c5f8e4",
+          "#dcfbef",
+          "#f3fefa"
+        ]
+      },
+      "risk": {
+        "role": "semantic",
+        "displayName": "Risk",
+        "canonical": "#ff5d6c",
+        "tonalRamp": [
+          "#ff6d7b",
+          "#ff818c",
+          "#ff949e",
+          "#ffa8b0",
+          "#ffbbc1",
+          "#ffced3",
+          "#ffe2e5",
+          "#fff5f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "family": "Archivo",
+        "weight": 800,
+        "stretch": "125%",
+        "tracking": "-0.035em",
+        "leading": 0.95
+      },
+      "display-md": {
+        "family": "Archivo",
+        "weight": 700,
+        "stretch": "112%"
+      },
+      "body": {
+        "family": "Geist"
+      },
+      "figure": {
+        "family": "Geist Mono",
+        "numeric": "tabular-nums"
+      },
+      "wordmark": {
+        "family": "LSOS Tech",
+        "usage": "logo only"
+      }
+    },
+    "gradients": {
+      "solana": "linear-gradient(90deg,#00f4fd,#0569ff,#5922f6,#db15f2)",
+      "launch-window": "linear-gradient(90deg,#00f4fd,#0569ff) / linear-gradient(90deg,#5922f6,#db15f2)"
+    },
+    "shadows": {},
+    "effects": {
+      "grain": "SVG noise overlay, opacity 0.05",
+      "hairline": "rgba(255,255,255,0.08)",
+      "sol-frame": "1px rotating conic Solana gradient border (9s)",
+      "aurora": "three drifting blurred radial colour bodies, cyan/violet/magenta",
+      "floor-grid": "cyan/violet perspective grid under the hero",
+      "chain-logos": "Solana, USDC, Base, BNB Chain marks in ChainLogos.tsx"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.16,1,0.3,1)",
+      "library": "GSAP + ScrollTrigger",
+      "patterns": [
+        "hero intro line reveal",
+        "scroll line reveals",
+        "batched fades",
+        "count-ups",
+        "meter fills",
+        "sticky scene crossfade",
+        "dash-flow routes",
+        "bot scan pulse",
+        "40s marquee"
+      ],
+      "reducedMotion": "GSAP exits, CSS loops stop, content renders in place"
+    },
+    "breakpoints": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "White pill CTA; arrow slides on hover. One per view.",
+      "html": "<button class=\"ds-btn-primary\"><span>Apply as a Genesis partner</span><span class=\"ds-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></button>",
+      "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-btn-primary{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;font:600 15px/1.2 'Geist',sans-serif;padding:14px 24px;border:0;border-radius:9999px;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s;} .ds-btn-primary .ds-arrow{display:inline-flex;transition:transform .35s cubic-bezier(.16,1,.3,1);} .ds-btn-primary:hover{background:#e9fdff;} .ds-btn-primary:hover .ds-arrow{transform:translateX(3px);} .ds-btn-primary:active{transform:scale(.97);} .ds-btn-primary:focus-visible{outline:2px solid var(--sol-cyan);outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outline pill companion to the primary CTA.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">See the $7,500 offer</a>",
+      "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15);color:#fff;font:500 15px/1.2 'Geist',sans-serif;padding:14px 24px;border-radius:9999px;text-decoration:none;transition:border-color .2s,background-color .2s;} .ds-btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04);} .ds-btn-ghost:focus-visible{outline:2px solid var(--sol-cyan);outline-offset:3px;}"
+    },
+    {
+      "name": "Fact List",
+      "kind": "card",
+      "refersTo": "fact-list",
+      "description": "Three hairline-split facts under each protocol step.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Liquidity</dt><dd class=\"ok\">70% locked forever</dd></div><div><dt>Team</dt><dd>30% linear vesting</dd></div><div><dt>LSOS fee tokens</dt><dd class=\"ok\">Locked 1 year</dd></div></dl>",
+      "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;} .ds-facts div{background:#050507;padding:14px 16px;} .ds-facts dt{font-size:12px;color:rgba(255,255,255,.45);} .ds-facts dd{margin:6px 0 0;font:600 14px 'Geist',sans-serif;color:#fff;} .ds-facts dd.ok{color:var(--safe);}"
+    },
+    {
+      "name": "Ledger Total",
+      "kind": "card",
+      "refersTo": "ledger-total",
+      "description": "White answer row closing a dark ledger panel.",
+      "html": "<div class=\"ds-total\"><span>Total value, free</span><strong>$7,500</strong></div>",
+      "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-total{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#000;border-radius:0 0 20px 20px;padding:20px 24px;font:500 14px 'Geist',sans-serif;} .ds-total strong{font:700 28px 'Geist Mono',monospace;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Fee Lock Note",
+      "kind": "callout",
+      "refersTo": "callout-safe",
+      "description": "Safe-tinted note for locked fee tokens.",
+      "html": "<p class=\"ds-note\"><b>Project token fee: 1.5% fair launch / 7% presale.</b> These tokens are automatically locked for 1 full year on Streamflow, so LSOS can never dump on the chart.</p>",
+      "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-note{margin:0;border:1px solid rgba(62,232,166,.25);background:rgba(62,232,166,.06);border-radius:16px;padding:14px 18px;font:400 13px/1.6 'Geist',sans-serif;color:rgba(255,255,255,.7);} .ds-note b{color:#fff;font-weight:600;}"
+    },
+    {
+      "name": "Status Strip",
+      "kind": "navigation",
+      "refersTo": "status-strip",
+      "description": "Thin top banner with live dot and mainnet window.",
+      "html": "<div class=\"ds-strip\"><span><i></i><b>Devnet sandbox</b> Mainnet Q3 / Q4 2027</span><code>0 / 10 Genesis slots</code></div>",
+      "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-strip{display:flex;justify-content:space-between;gap:16px;padding:8px 20px;border-bottom:1px solid rgba(255,255,255,.08);font:400 12px 'Geist',sans-serif;color:rgba(255,255,255,.5);} .ds-strip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sol-cyan);margin-right:8px;} .ds-strip b{color:#fff;font-weight:600;margin-right:6px;} .ds-strip code{font-family:'Geist Mono',monospace;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The usual, done very well",
+    "overview": "A clean, dark Solana launchpad in the league of Jupiter, Phantom, Uniswap and Arbitrum, finished with agency-level care. Heavy expanded Archivo headlines in white, generous black space, white pill buttons, and code-built diagrams that move to show how each protection works. Solana colours live inside graphics; safe green and risk red mark state. Mono is only for figures.\n\nRejected: meme-coin casino and bank / corporate. Retired from the previous site: LSOS Tech headlines, gradient text, glass panels, background grid and scattered glows.",
+    "keyCharacteristics": [
+      "Near-black ink-950 page with 5% film grain and drifting Solana auroras",
+      "Archivo 800 at 125% width for headlines, always white",
+      "Solana four-colour gradient leads the graphics: rotating frames, beams, isometric blocks, liquid pools",
+      "Real chain logos mark the four pools",
+      "Motion explains mechanisms; reduced motion renders everything in place",
+      "LSOS Tech only for the wordmark"
+    ]
+  }
+}
