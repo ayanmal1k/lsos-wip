@@ -113,6 +113,32 @@ export default function Footer({ onOpenModal }: FooterProps) {
           </div>
         </div>
 
+        <a
+          href="https://gemraiders.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex items-center justify-between gap-6 overflow-hidden border-t border-white/[0.08] py-7"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 top-1/2 h-40 w-80 -translate-y-1/2 rounded-full opacity-0 blur-[50px] transition-opacity duration-700 group-hover:opacity-100"
+            style={{ background: "radial-gradient(closest-side, rgba(168,60,255,0.45), transparent)" }}
+          />
+          <span className="relative text-[13px] text-white/40">Official partner</span>
+          <span aria-hidden="true" className="relative hidden h-px flex-1 bg-white/[0.08] transition-colors duration-500 group-hover:bg-[#a855f7]/40 sm:block" />
+          <span className="relative flex items-center gap-3">
+            <Image
+              src="/gemraiders-logo.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"
+            />
+            <span className="display-md text-[20px] text-white">Gemraiders</span>
+            <ArrowUpRight className="h-4 w-4 text-white/40 transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+          </span>
+        </a>
+
         <p className="border-t border-white/[0.08] py-8 text-[13px] leading-relaxed text-white/40">
           <strong className="font-semibold text-white/60">Development notice:</strong> LSOS is in active
           development. Mainnet deployment is targeted for Q3 / Q4 2027. All smart contract PDA modules are subject
