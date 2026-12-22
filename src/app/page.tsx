@@ -12,6 +12,7 @@ import FeeCalculator from "@/components/FeeCalculator";
 import ComparisonMatrix from "@/components/ComparisonMatrix";
 import Roadmap from "@/components/Roadmap";
 import FAQ from "@/components/FAQ";
+import Partner from "@/components/Partner";
 import Footer from "@/components/Footer";
 import ApplicationModal from "@/components/ApplicationModal";
 import GSAPScrollController from "@/components/GSAPScrollController";
@@ -36,6 +37,7 @@ export default function Home() {
         <ComparisonMatrix />
         <Roadmap />
         <FAQ />
+        <Partner />
       </main>
 
       <Footer onOpenModal={() => setIsModalOpen(true)} />
