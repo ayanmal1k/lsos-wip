@@ -13,7 +13,7 @@ const rows: { feature: string; lsos: string; pump: Cell; trad: Cell }[] = [
   },
   {
     feature: "Developer allocation",
-    lsos: "Streamflow escrow, linear vesting",
+    lsos: "Team locked 1 year, all else vesting",
     pump: { text: "No locks enforced", tone: "bad" },
     trad: { text: "Manual third-party locker", tone: "meh" },
   },

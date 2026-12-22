@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandMarquee from "@/components/BrandMarquee";
 import GenesisOffer from "@/components/GenesisOffer";
+import Protections from "@/components/Protections";
 import ProtocolScroll from "@/components/ProtocolScroll";
 import SafetyVerifier from "@/components/SafetyVerifier";
 import FeeCalculator from "@/components/FeeCalculator";
@@ -27,6 +28,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero onOpenModal={() => setIsModalOpen(true)} />
         <BrandMarquee />
+        <Protections />
         <ProtocolScroll />
         <GenesisOffer onOpenModal={() => setIsModalOpen(true)} />
         <SafetyVerifier />

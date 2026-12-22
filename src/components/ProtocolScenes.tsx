@@ -180,7 +180,7 @@ export function SceneLocks() {
   const R = 62;
   const C = 2 * Math.PI * R;
   return (
-    <svg {...frame} role="img" aria-label="Raised liquidity: 70% locked forever, 30% team allocation released on linear Streamflow vesting. Protocol fee tokens locked for one year.">
+    <svg {...frame} role="img" aria-label="Raised liquidity: 70% locked forever, team tokens locked for 1 year on Streamflow. Protocol fee tokens locked for one year.">
       <Defs ids={ids} />
       <rect width="480" height="400" fill={ids.url(ids.grid)} />
 
@@ -206,8 +206,8 @@ export function SceneLocks() {
         <text x="222" y="80" fill="#fff" fontSize="13" fontWeight="700">70% LP locked forever</text>
         <text x="222" y="97" fill="rgba(255,255,255,0.55)" fontSize="11">at pool creation, by contract</text>
         <rect x="200" y="124" width="12" height="12" rx="3" fill="rgba(255,255,255,0.25)" />
-        <text x="222" y="134" fill="#fff" fontSize="13" fontWeight="700">30% team allocation</text>
-        <text x="222" y="151" fill="rgba(255,255,255,0.55)" fontSize="11">linear vesting on Streamflow</text>
+        <text x="222" y="134" fill="#fff" fontSize="13" fontWeight="700">Team tokens</text>
+        <text x="222" y="151" fill="rgba(255,255,255,0.55)" fontSize="11">locked 1 year on Streamflow</text>
       </g>
 
       {/* Vesting area */}

@@ -103,7 +103,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
         </p>
         <p>
           <strong>Streamflow locks:</strong> 70% of raised liquidity is locked forever when the pool is created,
-          and the 30% team allocation is released on linear vesting. LSOS&apos;s own 1.5% fair launch / 7% presale
+          team tokens are locked for 1 full year, and every other tokenomics allocation vests on Streamflow. LSOS&apos;s own 1.5% fair launch / 7% presale
           fee tokens are locked for 1 full year on Streamflow, so LSOS can never dump on the chart.
         </p>
       </>

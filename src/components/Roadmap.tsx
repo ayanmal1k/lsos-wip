@@ -10,7 +10,7 @@ const launch = [
   { icon: Flame, title: "Burn and airdrop tools", text: "Built in and free, run from the project dashboard." },
   { icon: FlaskConical, title: "Complete testnet", text: "Every contract and flow testable before real funds move." },
   { icon: Zap, title: "Private Jito bundling", text: "No mempool exposure for snipers at block 0." },
-  { icon: Lock, title: "Automatic Streamflow locks", text: "70% of LP locked forever, 30% team allocation on linear vesting." },
+  { icon: Lock, title: "Automatic Streamflow locks", text: "70% of LP locked forever, team tokens locked 1 year, every other allocation vesting." },
   { icon: Users, title: "Genesis 10 cohort", text: "The first ten partners launch with the $7,500 suite." },
   { icon: Building2, title: "Dubai Freezone entity", text: "Corporate restructuring and incorporation before the global launch." },
 ];

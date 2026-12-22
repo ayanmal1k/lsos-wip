@@ -56,14 +56,14 @@ const steps: Step[] = [
     title: "Liquidity, team and fee tokens are locked by code.",
     body: (
       <>
-        70% of raised liquidity is locked forever the moment the pool is created. The 30% team allocation
-        is released on linear Streamflow vesting. LSOS&apos;s own project-token fee, 1.5% on fair launches
+        70% of raised liquidity is locked forever the moment the pool is created. Team tokens are locked
+        for 1 full year on Streamflow and every other allocation vests. LSOS&apos;s own project-token fee, 1.5% on fair launches
         and 7% on presales, is locked on Streamflow for one full year, so LSOS can never dump on the chart.
       </>
     ),
     facts: [
       { k: "Liquidity", v: "70% locked forever", tone: "safe" },
-      { k: "Team", v: "30% linear vesting" },
+      { k: "Team tokens", v: "Locked 1 year", tone: "safe" },
       { k: "LSOS fee tokens", v: "Locked 1 year", tone: "safe" },
     ],
     Scene: SceneLocks,
@@ -131,7 +131,7 @@ export default function ProtocolScroll() {
           <Lines
             id="protocol-title"
             className="display text-[clamp(2.4rem,5.6vw,4.6rem)] text-white lg:col-span-8"
-            lines={["Five locks on", "every launch."]}
+            lines={["How the locks", "actually work."]}
           />
           <p className="lede max-w-md self-end lg:col-span-4" data-reveal="fade">
             Typical launchpads leave buyers exposed to sniper bots and sudden exits. On LSOS each protection

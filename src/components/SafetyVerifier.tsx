@@ -20,7 +20,7 @@ const checks = [
   {
     label: "Team allocation",
     q: "Can the team dump on buyers?",
-    lsos: "No. The 30% team allocation unlocks on linear Streamflow vesting.",
+    lsos: "No. Team tokens are locked for 1 full year on Streamflow, and every other allocation vests.",
     legacy: "Yes. Developer wallets hold unlocked tokens from day one.",
   },
   {

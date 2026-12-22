@@ -201,7 +201,7 @@ const jsonLd = {
           name: "How do Streamflow locks and private Jito bundles protect investors?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Private Jito validator bundles: deployments bypass the public Solana mempool, so frontrunning and sandwich bots never see them in block 0. Streamflow locks: 70% of raised liquidity is locked forever when the pool is created, and the 30% team allocation is released on linear vesting. LSOS's own 1.5% fair launch / 7% presale fee tokens are locked for 1 full year on Streamflow, so LSOS can never dump on the chart.",
+            text: "Private Jito validator bundles: deployments bypass the public Solana mempool, so frontrunning and sandwich bots never see them in block 0. Streamflow locks: 70% of raised liquidity is locked forever when the pool is created, team tokens are locked for 1 full year, and every other tokenomics allocation vests on Streamflow. LSOS's own 1.5% fair launch / 7% presale fee tokens are locked for 1 full year on Streamflow, so LSOS can never dump on the chart.",
           },
         },
         {
