@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Launch Safe on Solana (LSOS)",
     short_name: "LSOS",
     description:
-      "Launch Safe on Solana (LaunchSafeOnSolana / LSOS) — Sovereign Anti-MEV Solana Launchpad launching February 1, 2027.",
+      "Launch Safe on Solana (LaunchSafeOnSolana / LSOS) — Sovereign Anti-MEV Solana Launchpad launching Q3 / Q4 2027.",
     start_url: "/",
     display: "standalone",
     background_color: "#040407",

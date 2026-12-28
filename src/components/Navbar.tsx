@@ -5,21 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { XLogo, TelegramLogo } from "./BrandIcons";
+import { useI18n } from "@/i18n/context";
+import LanguageSelector from "./LanguageSelector";
 
 interface NavbarProps {
   onOpenModal: () => void;
 }
 
-const navLinks = [
-  { label: "How it works", href: "#protocol" },
-  { label: "Genesis offer", href: "#genesis-offer" },
-  { label: "Safety check", href: "#safety" },
-  { label: "Savings", href: "#calculator" },
-  { label: "Roadmap", href: "#roadmap" },
-  { label: "FAQ", href: "#faq" },
-];
+const hrefs = ["#protocol", "#genesis-offer", "#safety", "#calculator", "#roadmap", "#faq"];
 
 export default function Navbar({ onOpenModal }: NavbarProps) {
+  const { d } = useI18n();
+  const navLinks = hrefs.map((href, i) => ({ href, label: d.nav.links[i] }));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -50,23 +47,22 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-solana-cyan opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-solana-cyan" />
             </span>
-            <span className="shrink-0 font-semibold text-white">Devnet sandbox</span>
+            <span className="shrink-0 font-semibold text-white">{d.nav.devnet}</span>
             <span className="hidden truncate text-white/50 sm:inline">
-              Core Anchor PDA and standalone pools in development · Mainnet{" "}
-              <span className="text-white">Q3 / Q4 2027</span>
+              {d.nav.strip} <span className="text-white">{d.common.window}</span>
             </span>
             <span className="truncate text-white/50 sm:hidden">
-              Mainnet <span className="text-white">Q3 / Q4 2027</span>
+              {d.nav.mainnet} <span className="text-white">{d.common.window}</span>
             </span>
           </div>
           <span className="figure hidden shrink-0 text-white/50 sm:inline">
-            <span className="text-white">0 / 10</span> Genesis slots
+            <bdi dir="ltr" className="text-white">0 / 10</bdi> {d.nav.slots}
           </span>
         </div>
       </div>
 
       <nav
-        aria-label="Main"
+        aria-label={d.nav.main}
         className={`border-b transition-[background-color,border-color] duration-300 ${
           scrolled || open
             ? "border-white/[0.08] bg-ink-950/90 backdrop-blur-xl"
@@ -78,13 +74,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             href="/"
             onClick={() => setOpen(false)}
             className="flex items-center gap-3"
-            aria-label="LSOS, Launch Safe on Solana, home"
+            aria-label={d.nav.home}
           >
             <Image src="/lsos-svg-icon-acc.svg" alt="" width={30} height={30} priority />
             <span className="font-lsos text-[19px] tracking-[0.14em] text-white">LSOS</span>
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-7">
             {navLinks.map((l) => (
               <a
                 key={l.href}
@@ -96,27 +92,29 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             ))}
           </div>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="flex items-center gap-1.5">
+          <LanguageSelector />
+          <div className="hidden items-center gap-1 lg:flex">
             <a
               href="https://x.com/LSOS2026"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LSOS on X"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white"
+              aria-label={d.nav.x}
+              className="hidden xl:inline-flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <XLogo className="h-4 w-4" />
             </a>
             <a
-              href="https://t.me/lsos2026"
+              href="https://t.me/lsoscommunity"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LSOS announcements on Telegram"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white"
+              aria-label={d.nav.telegram}
+              className="hidden xl:inline-flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <TelegramLogo className="h-4 w-4" />
             </a>
-            <button onClick={onOpenModal} className="btn-primary ml-2 !px-5 !py-2.5 !text-[14px]">
-              Apply for a slot
+            <button onClick={onOpenModal} className="btn-primary ms-2 !px-5 !py-2.5 !text-[14px]">
+              {d.nav.apply}
               <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
             </button>
           </div>
@@ -124,7 +122,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <button
             onClick={() => setOpen(!open)}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 lg:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? d.nav.close : d.nav.open}
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
@@ -141,6 +139,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               />
             </span>
           </button>
+          </div>
         </div>
       </nav>
 
@@ -168,7 +167,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 className="display-md flex items-center justify-between py-4 text-[26px] text-white"
               >
                 {l.label}
-                <ArrowUpRight className="h-5 w-5 text-white/40" />
+                <ArrowUpRight className="flip-rtl h-5 w-5 text-white/40" />
               </a>
             </li>
           ))}
@@ -184,7 +183,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               <XLogo className="h-4 w-4" /> X
             </a>
             <a
-              href="https://t.me/lsos2026"
+              href="https://t.me/lsoscommunity"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost flex-1"
@@ -199,7 +198,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             }}
             className="btn-primary w-full"
           >
-            Apply for a Genesis slot
+            {d.common.applyGenesis}
             <ArrowUpRight className="btn-arrow h-4 w-4" />
           </button>
         </div>

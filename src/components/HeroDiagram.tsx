@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/context";
+import { Mirror, T } from "./SvgText";
 
 /**
  * Animated route diagram: a launch transaction travels a shielded private
@@ -8,6 +10,8 @@ import React, { useEffect, useState } from "react";
  * on the public mempool are cut off at the shield.
  */
 export default function HeroDiagram() {
+  const { d } = useI18n();
+  const r = d.route;
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -29,9 +33,10 @@ export default function HeroDiagram() {
         <div className="sol-frame sol-frame-spin relative min-w-[480px] rounded-[26px] bg-ink-900 shadow-[0_40px_120px_-40px_rgba(89,34,246,0.55)] sm:min-w-0">
           <svg
             viewBox="0 0 560 520"
+            style={{ direction: "ltr" }}
             className="relative h-auto w-full"
             role="img"
-            aria-label="Diagram: the launch transaction is sent through a shielded private Jito lane straight to block 0 and into its standalone pool. Sniper bots on the public mempool are cut off at the shield."
+            aria-label={r.aria}
           >
             <defs>
               <linearGradient id="hd-sol" x1="0" y1="0" x2="1" y2="0">
@@ -98,26 +103,21 @@ export default function HeroDiagram() {
                 <feGaussianBlur stdDeviation="14" />
               </filter>
             </defs>
+            <Mirror w={560}>
 
             <rect x="0" y="0" width="560" height="520" rx="26" fill="url(#hd-grid)" />
             <rect x="0" y="0" width="560" height="520" rx="26" fill="url(#hd-bg)" />
 
             {/* Public mempool lane */}
-            <text x="32" y="50" fill="rgba(255,255,255,0.5)" fontSize="11" letterSpacing="0.08em" fontFamily={mono}>
-              PUBLIC MEMPOOL
-            </text>
+            <T max={220} x="32" y="50" fill="rgba(255,255,255,0.5)" fontSize="11" letterSpacing="0.08em" fontFamily={mono}>{r.mempool}</T>
             <path d="M32 74 H528" stroke="rgba(255,93,108,0.28)" strokeWidth="1.5" strokeDasharray="3 6" />
             {[150, 280, 410].map((x, i) => (
               <g key={x}>
                 <line x1={x + 46} y1="74" x2={x + 46} y2="94" stroke="rgba(255,93,108,0.4)" strokeDasharray="2 4" />
                 <rect x={x} y="94" width="92" height="46" rx="12" fill="#150f14" stroke="rgba(255,93,108,0.4)" />
                 <circle cx={x + 17} cy="117" r="4" fill="#ff5d6c" className="bot-scan" style={{ animationDelay: `${i * 0.4}s` }} />
-                <text x={x + 30} y="113" fill="rgba(255,255,255,0.8)" fontSize="11" fontFamily={sans}>
-                  Sniper bot
-                </text>
-                <text x={x + 30} y="129" fill="rgba(255,93,108,0.9)" fontSize="10" fontFamily={mono}>
-                  no signal
-                </text>
+                <T max={57} x={x + 30} y="113" fill="rgba(255,255,255,0.8)" fontSize="11" fontFamily={sans}>{r.bot}</T>
+                <T max={57} x={x + 30} y="129" fill="rgba(255,93,108,0.9)" fontSize="10" fontFamily={mono}>{r.noSignal}</T>
                 <line x1={x + 46} y1="140" x2={x + 46} y2="176" stroke="rgba(255,93,108,0.45)" strokeDasharray="2 4" />
                 <circle cx={x + 46} cy="186" r="9" fill="#1a0f14" stroke="#ff5d6c" strokeOpacity="0.8" />
                 <path
@@ -144,9 +144,7 @@ export default function HeroDiagram() {
               className={animate ? "lane-flow" : undefined}
             />
             <rect x="32" y="186" width="148" height="20" rx="10" fill="#0a0b0f" stroke="url(#hd-sol)" />
-            <text x="106" y="200" textAnchor="middle" fill="#ffffff" fontSize="10" letterSpacing="0.06em" fontFamily={mono}>
-              PRIVATE JITO LANE
-            </text>
+            <T max={134} x="106" y="200" textAnchor="middle" fill="#ffffff" fontSize="10" letterSpacing="0.06em" fontFamily={mono}>{r.lane}</T>
 
             {/* Beam */}
             <path d={route} fill="none" stroke="url(#hd-sol)" strokeWidth="14" strokeLinejoin="round" opacity="0.35" filter="url(#hd-soft)" />
@@ -175,12 +173,8 @@ export default function HeroDiagram() {
 
             {/* Launch node */}
             <rect x="32" y="226" width="104" height="52" rx="14" fill="#ffffff" />
-            <text x="84" y="249" textAnchor="middle" fill="#050507" fontSize="13" fontWeight="700" fontFamily={sans}>
-              Your launch
-            </text>
-            <text x="84" y="266" textAnchor="middle" fill="rgba(5,5,7,0.6)" fontSize="10" fontFamily={mono}>
-              signed tx
-            </text>
+            <T max={92} x="84" y="249" textAnchor="middle" fill="#050507" fontSize="13" fontWeight="700" fontFamily={sans}>{r.launch}</T>
+            <T max={92} x="84" y="266" textAnchor="middle" fill="rgba(5,5,7,0.6)" fontSize="10" fontFamily={mono}>{r.signed}</T>
 
             {/* Jito capsule */}
             <rect x="172" y="226" width="186" height="52" rx="26" fill="#0b0d16" />
@@ -189,12 +183,8 @@ export default function HeroDiagram() {
               <path d="M12 0 L23 6 V18 L12 24 L1 18 V6 Z" fill="none" stroke="url(#hd-sol)" strokeWidth="1.6" />
               <path d="M12 7 L17 10 V15 L12 18 L7 15 V10 Z" fill="url(#hd-sol)" />
             </g>
-            <text x="226" y="249" fill="#ffffff" fontSize="13" fontWeight="600" fontFamily={sans}>
-              Private Jito bundle
-            </text>
-            <text x="226" y="266" fill="#7af9ff" fontSize="10" fontFamily={mono}>
-              validator-direct
-            </text>
+            <T max={122} x="226" y="249" fill="#ffffff" fontSize="13" fontWeight="600" fontFamily={sans}>{r.bundle}</T>
+            <T max={122} x="226" y="266" fill="#7af9ff" fontSize="10" fontFamily={mono}>{r.direct}</T>
 
             {/* Block 0 as an isometric cube */}
             <g filter="url(#hd-glow)">
@@ -203,15 +193,11 @@ export default function HeroDiagram() {
               <path d="M440 250 L472 232 L472 272 L440 290 Z" fill="url(#hd-cube-right)" />
             </g>
             <path d="M440 214 L472 232 L440 250 L408 232 Z" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="0.8" />
-            <text x="440" y="236" textAnchor="middle" fill="#050507" fontSize="12" fontWeight="800" fontFamily={mono}>
+            <T x="440" y="236" textAnchor="middle" fill="#050507" fontSize="12" fontWeight="800" fontFamily={mono}>
               0
-            </text>
-            <text x="454" y="312" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={sans}>
-              Block 0
-            </text>
-            <text x="454" y="327" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily={mono}>
-              lands first
-            </text>
+            </T>
+            <T max={84} x="454" y="312" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={sans}>{r.block}</T>
+            <T max={84} x="454" y="327" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily={mono}>{r.first}</T>
 
             {/* Standalone pool: liquid cylinder */}
             <ellipse cx="440" cy="420" rx="74" ry="10" fill="#5922f6" opacity="0.35" filter="url(#hd-soft)" />
@@ -226,39 +212,34 @@ export default function HeroDiagram() {
                 <animate attributeName="stroke-opacity" values="0.9;0" dur="1.1s" repeatCount="indefinite" />
               </ellipse>
             )}
-            <text x="440" y="392" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={mono}>
+            <T x="440" y="392" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={mono}>
               0.175%
-            </text>
+            </T>
 
-            <text x="356" y="358" textAnchor="end" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={sans}>
-              Standalone pool
-            </text>
-            <text x="356" y="375" textAnchor="end" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily={mono}>
-              swap fee · MM volume bot
-            </text>
+            <T max={230} x="356" y="358" textAnchor="end" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={sans}>{r.pool}</T>
+            <T max={230} x="356" y="375" textAnchor="end" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily={mono}>{r.poolSub}</T>
             <g transform="translate(262 386)">
               <rect width="94" height="18" rx="9" fill="rgba(62,232,166,0.12)" stroke="rgba(62,232,166,0.35)" />
               <path d="M9 9.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#3ee8a6" strokeWidth="1.3" fill="none" />
               <rect x="7.5" y="9" width="8" height="5.5" rx="1.2" fill="#3ee8a6" />
-              <text x="21" y="12.8" fill="#3ee8a6" fontSize="9.5" fontFamily={mono}>
-                70% LP locked
-              </text>
+              <T max={68} x="21" y="12.8" fill="#3ee8a6" fontSize="9.5" fontFamily={mono}>{r.lp}</T>
             </g>
 
             {/* Readout */}
             <g fontFamily={sans}>
               <rect x="16" y="458" width="258" height="46" rx="14" fill="#0f1016" stroke="rgba(255,255,255,0.08)" />
-              <text x="34" y="486" fill="rgba(255,255,255,0.55)" fontSize="11">Snipers filled</text>
-              <text x="256" y="490" textAnchor="end" fill="url(#hd-sol)" fontSize="24" fontWeight="700" fontFamily={mono}>0</text>
+              <T max={180} x="34" y="486" fill="rgba(255,255,255,0.55)" fontSize="11">{r.filled}</T>
+              <T x="256" y="490" textAnchor="end" fill="url(#hd-sol)" fontSize="24" fontWeight="700" fontFamily={mono}>0</T>
               <rect x="286" y="458" width="258" height="46" rx="14" fill="#0f1016" stroke="rgba(255,255,255,0.08)" />
-              <text x="304" y="486" fill="rgba(255,255,255,0.55)" fontSize="11">Mempool exposure</text>
-              <text x="526" y="490" textAnchor="end" fill="#3ee8a6" fontSize="18" fontWeight="700" fontFamily={mono}>none</text>
+              <T max={160} x="304" y="486" fill="rgba(255,255,255,0.55)" fontSize="11">{r.exposure}</T>
+              <T x="526" y="490" textAnchor="end" fill="#3ee8a6" fontSize="18" fontWeight="700" fontFamily={mono}>{r.none}</T>
             </g>
+            </Mirror>
           </svg>
         </div>
       </div>
       <figcaption id="route-caption" className="mt-3 text-[13px] text-white/45">
-        How a launch on LSOS reaches the chain. Diagram of the planned protocol route.
+        {r.caption}
       </figcaption>
     </figure>
   );

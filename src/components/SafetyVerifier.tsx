@@ -3,52 +3,16 @@
 import React, { useId, useState } from "react";
 import { Check, X } from "lucide-react";
 import Lines from "./Lines";
-
-const checks = [
-  {
-    label: "Sniper protection",
-    q: "Can bots buy ahead in block 0?",
-    lsos: "No. The launch goes to the validator as a private Jito bundle and never touches the mempool.",
-    legacy: "Yes. The launch sits in the public mempool and snipers fill the first block.",
-  },
-  {
-    label: "Liquidity lock",
-    q: "Can the liquidity be pulled?",
-    lsos: "No. 70% of raised liquidity is locked forever the moment the pool is created.",
-    legacy: "Often. Liquidity sits in a third-party locker the team can remove.",
-  },
-  {
-    label: "Team allocation",
-    q: "Can the team dump on buyers?",
-    lsos: "No. Team tokens are locked for 1 full year on Streamflow, and every other allocation vests.",
-    legacy: "Yes. Developer wallets hold unlocked tokens from day one.",
-  },
-  {
-    label: "Softcap refund",
-    q: "What happens if the presale stalls?",
-    lsos: "Softcap is checked on day 7. If it's missed, the refund button unlocks instantly.",
-    legacy: "Nothing automatic. Funds stay with the deployer until they choose to return them.",
-  },
-  {
-    label: "Community utility",
-    q: "Does the token launch with working apps?",
-    lsos: "Genesis partners launch with a $7,500 suite: staking, P2E games and an Android app.",
-    legacy: "No. A bare chart, and the team pays outside agencies for anything else.",
-  },
-  {
-    label: "Pool swap fee",
-    q: "What does every trade cost?",
-    lsos: "0.175% flat on standalone pools.",
-    legacy: "1.00% to 2.00% on every trade.",
-  },
-];
+import { useI18n } from "@/i18n/context";
 
 const R = 128;
 const C = 2 * Math.PI * R;
 const GAP = 10; // px of circumference between segments
-const SEG = C / checks.length - GAP;
+const SEG = C / 6 - GAP;
 
 export default function SafetyVerifier() {
+  const { d, locale } = useI18n();
+  const checks = d.safety.checks;
   const [mode, setMode] = useState<"lsos" | "legacy">("lsos");
   const [hover, setHover] = useState<number | null>(null);
   const isLsos = mode === "lsos";
@@ -60,12 +24,11 @@ export default function SafetyVerifier() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Lines
             id="safety-title"
-            className="display text-[clamp(2.4rem,5.6vw,4.6rem)] text-white lg:col-span-7"
-            lines={["Check any launch", "against LSOS."]}
+            className="display text-[length:calc(clamp(2.4rem,5.6vw,4.6rem)*var(--ds))] text-white lg:col-span-7"
+            lines={d.safety.title}
           />
           <p className="lede lg:col-span-5" data-reveal="fade">
-            Six questions every buyer should ask before sending SOL. Flip the switch to see how a typical launch
-            answers them.
+            {d.safety.lede}
           </p>
         </div>
 
@@ -94,7 +57,7 @@ export default function SafetyVerifier() {
                     } 360deg)`,
                   }}
                 />
-                <svg viewBox="0 0 320 320" className="relative h-full w-full" role="img" aria-label={isLsos ? "6 of 6 checks protected" : "6 of 6 checks exposed"}>
+                <svg viewBox="0 0 320 320" className="relative h-full w-full" role="img" aria-label={isLsos ? d.safety.ariaProtected : d.safety.ariaExposed}>
                   <defs>
                     <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="280" y2="280">
                       <stop offset="0" stopColor="#00f4fd" />
@@ -134,24 +97,24 @@ export default function SafetyVerifier() {
                     y="192"
                     textAnchor="middle"
                     fill={isLsos ? "#3ee8a6" : "#ff5d6c"}
-                    fontSize="13"
+                    fontSize={locale === "en" || locale === "es" ? 13 : 16}
                     fontWeight="600"
-                    letterSpacing="0.08em"
-                    style={{ fontFamily: "var(--font-mono)" }}
+                    letterSpacing={locale === "en" || locale === "es" ? "0.08em" : undefined}
+                    style={{ fontFamily: locale === "en" || locale === "es" ? "var(--font-mono)" : "var(--font-sans)" }}
                   >
-                    {hover === null ? (isLsos ? "PROTECTED" : "EXPOSED") : checks[hover].label.toUpperCase()}
+                    {hover === null ? (isLsos ? d.safety.protected : d.safety.exposed) : checks[hover].label.toUpperCase()}
                   </text>
                 </svg>
               </div>
 
               {/* Switch */}
               <div className="mt-10 flex flex-col items-center gap-4">
-                <div role="tablist" aria-label="Launch type" className="relative grid w-full max-w-[360px] grid-cols-2 rounded-full border border-white/15 bg-ink-900 p-1.5">
+                <div role="tablist" aria-label={d.safety.type} className="relative grid w-full max-w-[360px] grid-cols-2 rounded-full border border-white/15 bg-ink-900 p-1.5">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full transition-[transform,background] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"
+                    className="absolute inset-y-1.5 start-1.5 w-[calc(50%-6px)] rounded-full transition-[transform,background] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"
                     style={{
-                      transform: isLsos ? "translateX(0)" : "translateX(100%)",
+                      transform: isLsos ? "none" : "translateX(calc(100% * var(--dir)))",
                       background: isLsos ? "linear-gradient(100deg,#00f4fd,#5922f6 60%,#db15f2)" : "#ff5d6c",
                     }}
                   />
@@ -166,12 +129,12 @@ export default function SafetyVerifier() {
                         mode === m ? (m === "lsos" ? "text-white" : "text-black") : "text-white/65 hover:text-white"
                       }`}
                     >
-                      {m === "lsos" ? "LSOS launch" : "Typical launch"}
+                      {m === "lsos" ? d.safety.lsos : d.common.typical}
                     </button>
                   ))}
                 </div>
                 <p className="text-center text-[13px] text-white/45">
-                  {isLsos ? "Enforced by the Anchor PDA contract" : "Standard bonding curve or unverified AMM"}
+                  {isLsos ? d.safety.noteLsos : d.safety.noteTypical}
                 </p>
               </div>
             </div>
@@ -190,11 +153,11 @@ export default function SafetyVerifier() {
                 <span
                   aria-hidden="true"
                   className="mt-2 h-2.5 w-8 rounded-full transition-[background,width] duration-500 group-hover:w-12"
-                  style={{ background: isLsos ? "linear-gradient(90deg,#00f4fd,#5922f6,#db15f2)" : "#ff5d6c" }}
+                  style={{ background: isLsos ? "linear-gradient(var(--to-end),#00f4fd,#5922f6,#db15f2)" : "#ff5d6c" }}
                 />
                 <div>
                   <p className="text-[13px] text-white/45">{c.label}</p>
-                  <h3 className="display-md mt-1.5 text-[clamp(1.3rem,2.2vw,1.75rem)] text-white">{c.q}</h3>
+                  <h3 className="display-md mt-1.5 text-[length:calc(clamp(1.3rem,2.2vw,1.75rem)*var(--ds))] text-white">{c.q}</h3>
                   <div
                     key={mode}
                     className="mt-3 flex items-start gap-3 motion-safe:animate-[rowIn_0.5s_cubic-bezier(0.16,1,0.3,1)_both]"
@@ -207,7 +170,7 @@ export default function SafetyVerifier() {
                     >
                       {isLsos ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <X className="h-3.5 w-3.5" strokeWidth={3} />}
                     </span>
-                    <p className="max-w-[40rem] text-[15px] leading-relaxed text-white/75">{isLsos ? c.lsos : c.legacy}</p>
+                    <p className="max-w-[40rem] text-[15px] leading-relaxed text-white/75">{isLsos ? c.lsos : c.typical}</p>
                   </div>
                 </div>
               </li>

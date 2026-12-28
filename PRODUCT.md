@@ -34,7 +34,7 @@ Safety is enforced by the contracts, not promised by the team. What LSOS claims 
 
 ## Operating Context
 
-- Founders find LSOS through X (@LSOS2026), Telegram (t.me/lsos2026) and search ("Launch Safe on Solana", "LaunchSafeOnSolana", "LSOS").
+- Founders find LSOS through X (@LSOS2026), Telegram (t.me/lsoscommunity) and search ("Launch Safe on Solana", "LaunchSafeOnSolana", "LSOS").
 - Genesis applications are not a web form: the application modal asks founders to email Contact@launchsafeonsolana.com with their project details.
 - Investors are likely to compare LSOS with other Solana launchpads and DEX presales, so the site carries a comparison matrix, a safety checklist and a fee calculator.
 - Inferred, not confirmed: since traffic comes mostly from X and Telegram links, many visitors are probably on phones. Treat mobile as a primary context.
@@ -56,7 +56,7 @@ Safety is enforced by the contracts, not promised by the team. What LSOS claims 
 
 - Visual direction (chosen Dec 2026): a clean, dark Solana launchpad in the league of the big competitors, done very well. Motion and diagrams explain the mechanisms; the LSOS Tech font is used only for the wordmark, because it lacks many symbols.
 
-- Name: **Launch Safe on Solana**, short form **LSOS**, also written **LaunchSafeOnSolana**. Domain: launchsafeonsolana.com. Handles: @LSOS2026 on X, t.me/lsos2026.
+- Name: **Launch Safe on Solana**, short form **LSOS**, also written **LaunchSafeOnSolana**. Domain: launchsafeonsolana.com. Handles: @LSOS2026 on X, t.me/lsoscommunity.
 - Assets: logo mark `public/lsos-icon.png` and `public/lsos-svg-icon-acc.svg`, wordmark `public/lsos-text.png`, lockups `public/lsos with icon.png` and `public/lsos with icon-big.png` (1500×500 social card), custom display font `public/font/LSOS-Tech-Regular.(ttf|otf)`.
 - Voice in the current copy: technical and assertive, naming mechanisms directly (Jito, Streamflow, Anchor PDA) instead of using vague safety words.
 

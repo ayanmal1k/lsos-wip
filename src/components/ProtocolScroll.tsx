@@ -3,111 +3,25 @@
 import React, { useEffect, useRef, useState } from "react";
 import Lines from "./Lines";
 import { SceneJito, ScenePools, SceneLocks, SceneSoftcap, SceneTicker } from "./ProtocolScenes";
+import { rich, useI18n } from "@/i18n/context";
 
-type Step = {
-  id: string;
-  name: string;
-  title: string;
-  body: React.ReactNode;
-  facts: { k: string; v: string; tone?: "safe" | "cyan" }[];
-  Scene: () => React.JSX.Element;
-};
+type Tone = "safe" | "cyan" | undefined;
 
-const steps: Step[] = [
-  {
-    id: "jito",
-    name: "Private Jito bundles",
-    title: "Your launch never touches the public mempool.",
-    body: (
-      <>
-        Typical launchpads broadcast deployment transactions to the public mempool, where sniper bots buy
-        ahead of real investors and distort the chart in the first block. LSOS sends every deployment
-        straight to the validator as a private Jito bundle.
-      </>
-    ),
-    facts: [
-      { k: "Mempool", v: "100% bypassed", tone: "safe" },
-      { k: "Frontrunner bots", v: "Blind" },
-      { k: "MEV sandwich", v: "No way in" },
-    ],
-    Scene: SceneJito,
-  },
-  {
-    id: "pools",
-    name: "4 dedicated pools",
-    title: "Four dedicated pools at a 0.175% fee.",
-    body: (
-      <>
-        LSOS launches with dedicated liquidity pools and MM volume bots for SOL, USDC, Base and BNB Chain,
-        each at a flat 0.175% transaction fee. 99.825% of trading volume stays inside the project&apos;s
-        pool instead of feeding a shared bonding curve.
-      </>
-    ),
-    facts: [
-      { k: "Swap fee", v: "0.175% flat", tone: "cyan" },
-      { k: "Pools", v: "SOL · USDC · Base · BNB" },
-      { k: "Routing", v: "Direct, no bloat" },
-    ],
-    Scene: ScenePools,
-  },
-  {
-    id: "locks",
-    name: "Streamflow locks",
-    title: "Liquidity, team and fee tokens are locked by code.",
-    body: (
-      <>
-        70% of raised liquidity is locked forever the moment the pool is created. Team tokens are locked
-        for 1 full year on Streamflow and every other allocation vests. LSOS&apos;s own project-token fee, 1.5% on fair launches
-        and 7% on presales, is locked on Streamflow for one full year, so LSOS can never dump on the chart.
-      </>
-    ),
-    facts: [
-      { k: "Liquidity", v: "70% locked forever", tone: "safe" },
-      { k: "Team tokens", v: "Locked 1 year", tone: "safe" },
-      { k: "LSOS fee tokens", v: "Locked 1 year", tone: "safe" },
-    ],
-    Scene: SceneLocks,
-  },
-  {
-    id: "softcap",
-    name: "The Softcap Guarantee",
-    title: "Stalled presales refund on day 7.",
-    body: (
-      <>
-        Every presale on LSOS runs for up to 60 days, for the first 10 Genesis partners and every project
-        after them. The softcap is checked on day 7: if it has not been reached, the presale fails for lack
-        of interest and the non-custodial refund button unlocks immediately. Investors never wait out 60
-        days on a stalled presale.
-      </>
-    ),
-    facts: [
-      { k: "Softcap check", v: "Day 7", tone: "cyan" },
-      { k: "Max length", v: "60 days, every project" },
-      { k: "Refund", v: "Instant, non-custodial", tone: "safe" },
-    ],
-    Scene: SceneSoftcap,
-  },
-  {
-    id: "ticker",
-    name: "Anti-clone registry",
-    title: "Nobody can launch a copy of your ticker.",
-    body: (
-      <>
-        When a verified project registers its token name and ticker, the Anchor PDA locks that namespace
-        on-chain for good. Any later attempt to deploy the same name or ticker on LSOS is rejected by the
-        contract with <code className="figure text-[0.9em] text-solana-cyan">ERR_DUPLICATE_TICKER_COLLISION</code>.
-      </>
-    ),
-    facts: [
-      { k: "Registry", v: "Immutable PDA" },
-      { k: "Copycat deploys", v: "Auto-rejected", tone: "safe" },
-      { k: "Impersonators", v: "Blocked at bytecode" },
-    ],
-    Scene: SceneTicker,
-  },
+const scenes: { id: string; Scene: () => React.JSX.Element; tones: Tone[] }[] = [
+  { id: "jito", Scene: SceneJito, tones: ["safe", undefined, undefined] },
+  { id: "pools", Scene: ScenePools, tones: ["cyan", undefined, undefined] },
+  { id: "locks", Scene: SceneLocks, tones: ["safe", "safe", "safe"] },
+  { id: "softcap", Scene: SceneSoftcap, tones: ["cyan", undefined, "safe"] },
+  { id: "ticker", Scene: SceneTicker, tones: [undefined, "safe", undefined] },
 ];
 
 export default function ProtocolScroll() {
+  const { d } = useI18n();
+  const steps = scenes.map((s, i) => ({
+    ...s,
+    ...d.protocol.steps[i],
+    facts: d.protocol.steps[i].facts.map(([k, v], j) => ({ k, v, tone: s.tones[j] })),
+  }));
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -130,12 +44,11 @@ export default function ProtocolScroll() {
         <div className="grid gap-8 lg:grid-cols-12">
           <Lines
             id="protocol-title"
-            className="display text-[clamp(2.4rem,5.6vw,4.6rem)] text-white lg:col-span-8"
-            lines={["How the locks", "actually work."]}
+            className="display text-[length:calc(clamp(2.4rem,5.6vw,4.6rem)*var(--ds))] text-white lg:col-span-8"
+            lines={d.protocol.title}
           />
           <p className="lede max-w-md self-end lg:col-span-4" data-reveal="fade">
-            Typical launchpads leave buyers exposed to sniper bots and sudden exits. On LSOS each protection
-            is written into the contract, not promised by a team.
+            {d.protocol.lede}
           </p>
         </div>
 
@@ -155,8 +68,8 @@ export default function ProtocolScroll() {
                 }`}
               >
                 <p className="text-[14px] font-medium text-solana-cyan">{s.name}</p>
-                <h3 className="display-md mt-3 text-[clamp(1.7rem,3vw,2.5rem)] text-white">{s.title}</h3>
-                <p className="mt-5 max-w-[36rem] text-[16px] leading-[1.7] text-white/65">{s.body}</p>
+                <h3 className="display-md mt-3 text-[length:calc(clamp(1.7rem,3vw,2.5rem)*var(--ds))] text-white">{s.title}</h3>
+                <p className="mt-5 max-w-[36rem] text-[16px] leading-[1.7] text-white/65">{rich(s.body)}</p>
                 <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
                   {s.facts.map((f) => (
                     <div key={f.k} className="bg-ink-950 p-4">
@@ -204,12 +117,12 @@ export default function ProtocolScroll() {
                 ))}
               </div>
               {/* Progress rail */}
-              <ol className="mt-6 grid grid-cols-5 gap-2" aria-label="Protections">
+              <ol className="mt-6 grid grid-cols-5 gap-2" aria-label={d.protocol.rail}>
                 {steps.map((s, i) => (
                   <li key={s.id}>
                     <div className="h-[3px] overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="sol-fill h-full origin-left rounded-full transition-transform duration-700"
+                        className="sol-fill h-full origin-left rtl:origin-right rounded-full transition-transform duration-700"
                         style={{ transform: `scaleX(${i <= active ? 1 : 0})` }}
                       />
                     </div>

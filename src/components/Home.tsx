@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { I18nProvider } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
+import type { Dict } from "@/i18n/dict/en";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandMarquee from "@/components/BrandMarquee";
@@ -17,11 +20,11 @@ import Footer from "@/components/Footer";
 import ApplicationModal from "@/components/ApplicationModal";
 import GSAPScrollController from "@/components/GSAPScrollController";
 
-export default function Home() {
+export default function Home({ locale, dict }: { locale: Locale; dict: Dict }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <>
+    <I18nProvider locale={locale} dict={dict}>
       <GSAPScrollController />
 
       <Navbar onOpenModal={() => setIsModalOpen(true)} />
@@ -46,6 +49,6 @@ export default function Home() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       />
-    </>
+    </I18nProvider>
   );
 }

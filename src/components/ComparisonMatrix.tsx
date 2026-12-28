@@ -1,87 +1,60 @@
+"use client";
+
 import React from "react";
 import { Check, Minus, X } from "lucide-react";
 import Lines from "./Lines";
+import { useI18n } from "@/i18n/context";
 
-type Cell = { text: string; tone: "bad" | "meh" | "none" };
+type Tone = "bad" | "meh" | "none";
 
-const rows: { feature: string; lsos: string; pump: Cell; trad: Cell }[] = [
-  {
-    feature: "Sniper protection",
-    lsos: "Private Jito bundles, mempool shielded",
-    pump: { text: "Public mempool, heavy MEV exposure", tone: "bad" },
-    trad: { text: "Open to sniper bots", tone: "bad" },
-  },
-  {
-    feature: "Developer allocation",
-    lsos: "Team locked 1 year, all else vesting",
-    pump: { text: "No locks enforced", tone: "bad" },
-    trad: { text: "Manual third-party locker", tone: "meh" },
-  },
-  {
-    feature: "Softcap guarantee",
-    lsos: "Day-7 check, instant PDA refund",
-    pump: { text: "No softcap mechanism", tone: "bad" },
-    trad: { text: "Centralised or manual refunds", tone: "meh" },
-  },
-  {
-    feature: "Pool trading fee",
-    lsos: "0.175% flat",
-    pump: { text: "1.00% platform fee", tone: "bad" },
-    trad: { text: "0.25% to 0.50% AMM fee", tone: "meh" },
-  },
-  {
-    feature: "Liquidity lock",
-    lsos: "70% locked forever by code",
-    pump: { text: "Bonding-curve migration", tone: "meh" },
-    trad: { text: "Variable or manual lock", tone: "meh" },
-  },
-  {
-    feature: "Platform fee tokens",
-    lsos: "Locked 1 year on Streamflow",
-    pump: { text: "Not applicable", tone: "none" },
-    trad: { text: "Not applicable", tone: "none" },
-  },
-  {
-    feature: "Genesis utility suite",
-    lsos: "$7,500: dashboard, P2E, Android app",
-    pump: { text: "None", tone: "bad" },
-    trad: { text: "None", tone: "bad" },
-  },
-  {
-    feature: "Trending exposure",
-    lsos: "24h guaranteed on the LSOS DEX",
-    pump: { text: "King of the Hill competition", tone: "meh" },
-    trad: { text: "Paid trending ads", tone: "meh" },
-  },
+/** Verdict per row for [Pump.fun, traditional]; the copy lives in the dictionaries. */
+const tones: [Tone, Tone][] = [
+  ["bad", "bad"],
+  ["bad", "meh"],
+  ["bad", "meh"],
+  ["bad", "meh"],
+  ["meh", "meh"],
+  ["none", "none"],
+  ["bad", "bad"],
+  ["meh", "meh"],
 ];
 
-function Mark({ tone }: { tone: Cell["tone"] }) {
-  if (tone === "bad") return <X className="mt-0.5 h-4 w-4 shrink-0 text-risk" strokeWidth={3} aria-label="Weak" />;
-  if (tone === "meh") return <Minus className="mt-0.5 h-4 w-4 shrink-0 text-white/35" strokeWidth={3} aria-label="Partial" />;
+function Mark({ tone }: { tone: Tone }) {
+  const { d } = useI18n();
+  if (tone === "bad") return <X className="mt-0.5 h-4 w-4 shrink-0 text-risk" strokeWidth={3} aria-label={d.compare.weak} />;
+  if (tone === "meh") return <Minus className="mt-0.5 h-4 w-4 shrink-0 text-white/35" strokeWidth={3} aria-label={d.compare.partial} />;
   return <Minus className="mt-0.5 h-4 w-4 shrink-0 text-white/20" aria-hidden="true" />;
 }
 
 const cols = "lg:grid-cols-[1.05fr_1.35fr_1fr_1fr]";
 
 export default function ComparisonMatrix() {
+  const { d } = useI18n();
+  const cell = (text: string, tone: Tone) => ({ text: tone === "none" ? d.compare.na : text, tone });
+  const rows = d.compare.rows.map(([feature, lsos, pump, trad], i) => ({
+    feature,
+    lsos,
+    pump: cell(pump, tones[i][0]),
+    trad: cell(trad, tones[i][1]),
+  }));
   return (
     <section className="relative overflow-hidden py-24 md:py-36" aria-labelledby="compare-title">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Lines
             id="compare-title"
-            className="display text-[clamp(2.4rem,5.6vw,4.6rem)] text-white lg:col-span-8"
-            lines={["LSOS next to", "the usual options."]}
+            className="display text-[length:calc(clamp(2.4rem,5.6vw,4.6rem)*var(--ds))] text-white lg:col-span-8"
+            lines={d.compare.title}
           />
           <p className="lede lg:col-span-4" data-reveal="fade">
-            Three ways to launch a token on Solana, and what each one actually enforces once the money is in.
+            {d.compare.lede}
           </p>
         </div>
 
         {/* Desktop: grid table with a raised LSOS column */}
         <div
           role="table"
-          aria-label="Comparison of LSOS, Pump.fun and traditional DEX presales"
+          aria-label={d.compare.aria}
           className={`relative mt-16 hidden lg:grid ${cols}`}
           data-reveal="fade"
         >
@@ -95,19 +68,19 @@ export default function ComparisonMatrix() {
 
           <div role="row" className="contents">
             <div role="columnheader" className="col-start-1 row-start-1 px-6 pb-6 pt-2 text-[13px] text-white/45">
-              What gets enforced
+              {d.compare.head}
             </div>
             <div role="columnheader" className="relative col-start-2 row-start-1 px-7 pb-6 pt-2">
               <span className="flex items-center gap-3">
                 <span className="font-lsos text-[22px] tracking-[0.12em] text-white">LSOS</span>
-                <span className="rounded-full bg-safe/15 px-2.5 py-0.5 text-[12px] font-semibold text-safe">8 of 8</span>
+                <span className="rounded-full bg-safe/15 px-2.5 py-0.5 text-[12px] font-semibold text-safe">{d.compare.score}</span>
               </span>
             </div>
             <div role="columnheader" className="col-start-3 row-start-1 px-6 pb-6 pt-2 text-[16px] font-semibold text-white/70">
               Pump.fun
             </div>
             <div role="columnheader" className="col-start-4 row-start-1 px-6 pb-6 pt-2 text-[16px] font-semibold text-white/70">
-              Traditional DEX presales
+              {d.compare.trad}
             </div>
           </div>
 
@@ -156,7 +129,7 @@ export default function ComparisonMatrix() {
                 {(
                   [
                     ["Pump.fun", r.pump],
-                    ["Traditional DEX presales", r.trad],
+                    [d.compare.trad, r.trad],
                   ] as const
                 ).map(([name, c]) => (
                   <div key={name}>

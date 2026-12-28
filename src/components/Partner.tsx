@@ -1,8 +1,12 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 export default function Partner() {
+  const { d } = useI18n();
   return (
     <section id="partners" className="relative overflow-hidden border-t border-white/[0.08] py-24 md:py-32" aria-labelledby="partner-title">
       <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8">
@@ -36,15 +40,15 @@ export default function Partner() {
 
           {/* Copy */}
           <div className="relative lg:order-1 lg:col-span-7">
-            <h2 id="partner-title" className="display text-[clamp(2.2rem,4.6vw,3.8rem)] text-white">
-              LSOS is an official partner of Gemraiders.
+            <h2 id="partner-title" className="display text-[length:calc(clamp(2.2rem,4.6vw,3.8rem)*var(--ds))] text-white">
+              {d.partner.title}
             </h2>
             <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/60">
-              Find out more about Gemraiders on their website.
+              {d.partner.text}
             </p>
             <span className="btn-primary mt-8 inline-flex">
-              Visit Gemraiders
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              {d.partner.cta}
+              <ArrowUpRight className="flip-rtl h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
           </div>
         </a>

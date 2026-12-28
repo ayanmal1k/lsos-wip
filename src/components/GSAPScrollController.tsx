@@ -25,6 +25,7 @@ export default function GSAPScrollController() {
 
     gsap.registerPlugin(ScrollTrigger);
     const ease = "expo.out";
+    const rtl = root.dir === "rtl";
 
     const ctx = gsap.context(() => {
       // Hero intro
@@ -107,7 +108,7 @@ export default function GSAPScrollController() {
             scaleX: 1,
             duration: 1.6,
             ease: "expo.inOut",
-            transformOrigin: el.dataset.fill === "right" ? "right center" : "left center",
+            transformOrigin: rtl ? "right center" : "left center",
             scrollTrigger: { trigger: el, start: "top 90%", once: true },
           }
         );
