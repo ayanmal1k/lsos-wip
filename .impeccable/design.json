@@ -307,7 +307,7 @@
       "kind": "navigation",
       "refersTo": "status-strip",
       "description": "Thin top banner with live dot and mainnet window.",
-      "html": "<div class=\"ds-strip\"><span><i></i><b>Devnet sandbox</b> Mainnet Q3 / Q4 2027</span><code>0 / 10 Genesis slots</code></div>",
+      "html": "<div class=\"ds-strip\"><span><i></i><b>Devnet sandbox</b> Mainnet Q1 2028</span><code>0 / 10 Genesis slots</code></div>",
       "css": ":host{--bg:#050507;--fg:#f4f4f6;--sol-cyan:#00f4fd;--sol-blue:#0569ff;--sol-violet:#5922f6;--sol-magenta:#db15f2;--safe:#3ee8a6;--risk:#ff5d6c;font-family:'Geist',system-ui,sans-serif;color:var(--fg);} .ds-strip{display:flex;justify-content:space-between;gap:16px;padding:8px 20px;border-bottom:1px solid rgba(255,255,255,.08);font:400 12px 'Geist',sans-serif;color:rgba(255,255,255,.5);} .ds-strip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sol-cyan);margin-right:8px;} .ds-strip b{color:#fff;font-weight:600;margin-right:6px;} .ds-strip code{font-family:'Geist Mono',monospace;}"
     }
   ],

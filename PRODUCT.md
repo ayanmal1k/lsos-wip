@@ -19,18 +19,18 @@ Every page has to win the founder's application while proving to the investor th
 
 Launch Safe on Solana (LSOS) is an anti-MEV token launchpad for Solana. It makes fair launches and presales safe by default: private Jito bundles keep transactions out of the public mempool, Streamflow locks hold liquidity and team allocations, an Anchor PDA refund switch returns funds automatically if a presale misses its softcap, and an on-chain ticker registry rejects copycat tokens.
 
-The current site is the pre-launch portal at launchsafeonsolana.com. Success before launch means filling the 10 Genesis Partner slots with credible established projects and building trust ahead of the mainnet launch window, **Q3 / Q4 2027**.
+The current site is the pre-launch portal at launchsafeonsolana.com. Success before launch means filling the 10 Genesis Partner slots with credible established projects and building trust ahead of the mainnet launch window, **Q1 2028**, after a 60-day public testnet in Q3 / Q4 2027.
 
 ## Positioning
 
 Safety is enforced by the contracts, not promised by the team. What LSOS claims that a typical bonding-curve or DEX presale cannot:
 
 - Private Jito validator bundles: launch transactions never touch the public mempool.
-- Four dedicated liquidity pools with MM volume bots (SOL, USDC, Base and BNB Chain), each with a flat 0.175% swap fee, against the 1%+ common elsewhere.
-- Programmatic Streamflow locks: 70% of LP locked permanently; team tokens locked for 1 year; every other allocation vesting.
+- Four dedicated liquidity pools with an Automated Liquidity Engine (SOL, USDC, Base and BNB Chain), each with a flat 0.175% swap fee, against the 1%+ common elsewhere.
+- Programmatic Streamflow locks: 70% of a presale raise goes into the pool with 100% of the LP locked permanently; 30% vests to the team over 3 months; team tokens locked for 1 year; every other allocation vesting.
 - Non-custodial Anchor PDA refund switch when a softcap is missed.
 - Anti-Clone Ticker Registry: name and ticker are written to an immutable PDA, and duplicates fail with `ERR_DUPLICATE_TICKER_COLLISION`.
-- Genesis offer: the first 10 partners get a free "$7,500 Genesis SaaS Utility Suite" (custom web interface and staking dashboard, 2 on-chain P2E mini-games, a standalone Android Web3 app, a 48-hour GemRaiders banner and 24 hours trending on the LSOS DEX, plus airdrop and burn modules) with 0 SOL upfront platform cost.
+- Genesis offer: the first 10 partners get a free "$7,500 Genesis SaaS Utility Suite" (custom web interface and staking dashboard, an on-chain P2E mini-game, a standalone Android Web3 app, a 48-hour GemRaiders banner and 24 hours trending on the LSOS DEX, a 24/7 Project Success Manager, plus the free liquidity engine, airdrop, burn and SOL Rent Claimer tools) with 0 SOL upfront platform cost.
 
 ## Operating Context
 
@@ -46,9 +46,10 @@ Safety is enforced by the contracts, not promised by the team. What LSOS claims 
 - **SEO is an active concern:** metadata, JSON-LD (Organization, WebSite, SoftwareApplication, FAQPage), robots, sitemap and manifest exist. The FAQ JSON-LD in `layout.tsx` must stay in sync with the visible FAQ.
 - **Terms gate:** creators must tick a mandatory box accepting the LSOS Protocol Terms & Conditions and Security Standards before a contract can be initialized.
 - **Genesis eligibility:** sister tokens or utility expansions of established projects with a verified active community only.
-- **Roadmap claims:** Phase 01, mainnet launch window Q3 / Q4 2027, ships all 4 pools with MM volume bots (SOL, USDC, Base, BNB Chain) at 0.175%, free built-in burn and airdrop tools, a complete testnet, Jito bundling, Streamflow locks, the 10 Genesis partners, and Dubai Freezone incorporation before the global launch. Phase 02 (long-term vision, after 2,500 projects): a dedicated LSOS Layer-1 and a non-custodial wallet.
+- **Roadmap (Master Roadmap V7, Dec 2026):** (1) Q1–Q3 2027 build completion; (2) Q3/Q4 2027 60-day public testnet and $500-per-critical-bug bounty; (3) December 2027 Switzerland meetings and Apex Vault Holdings registration in a Dubai Free Zone; (4) Q1 2028 mainnet, first 10 Genesis partners, paid $7,500 suite after them; (5) mid-2028 Dubai studio, Layer-1 development approved at 500 active projects; (6) 2029–2036, at 2,500 active projects: Layer-1, wallet, stablecoin, $LSOS (200,000,000 fixed supply) and the rename to Launch Safe On Systems; goal 15,000 projects. Team members are not shown on the site (user decision).
+- **Fair launch (Dec 2026):** creator sets tokenomics, launch time and pool, then adds tokens plus at least $2,500 in the pool currency. Pool creation, the 1-year team token lock and vesting are automatic. 0% fee on funds for both launch types.
 - **Presale rules (confirmed):** every presale runs for up to 60 days, for the first 10 Genesis partners and every project after them (changed Dec 2026 from an earlier 100-day cap for non-Genesis projects). Every presale has its softcap checked on day 7: if it has not been reached, the presale fails for lack of interest and the non-custodial refund button unlocks immediately.
-- **Vesting (updated Dec 2026):** 70% of raised liquidity locked forever. Team tokens locked for 1 full year on Streamflow (replaces the earlier "30% team allocation on linear vesting" wording); every other tokenomics allocation vests on Streamflow.
+- **Vesting (updated Dec 2026):** 70% of a presale raise enters the pool, with 100% of the LP locked forever; the other 30% of the raise vests to the team over 3 months, linear, on Streamflow. Team *tokens* are separate: locked for 1 full year on Streamflow; every other tokenomics allocation vests on Streamflow.
 - **Launch protections (confirmed Dec 2026), shown in the "Seven protections" section:** automatic LP creation into the dedicated LSOS pool at launch (zero manual steps); automatic launch 24 hours after the hardcap is reached within the presale window; unsold presale tokens burned at pool creation; team tokens locked 1 year on Streamflow; all other allocations on Streamflow vesting; presale price equal to the initial launch price; 20% presale bonus tokens on a 4-week vesting schedule.
 - **Platform fee (confirmed):** 1.5% of project tokens on fair launches, 7% on presales. These tokens are automatically locked for 1 full year on Streamflow, so LSOS can never dump on the chart.
 

@@ -9,7 +9,7 @@ interface GenesisOfferProps {
   onOpenModal: () => void;
 }
 
-const values = [2500, 2000, 1800, 1200, null, null];
+const values = [2500, 2000, 1800, 1200, null, null, null];
 
 export default function GenesisOffer({ onOpenModal }: GenesisOfferProps) {
   const { d } = useI18n();

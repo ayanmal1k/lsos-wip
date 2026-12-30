@@ -120,7 +120,7 @@ export default function Footer({ onOpenModal }: FooterProps) {
               height={40}
               className="h-10 w-10 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"
             />
-            <span className="display-md text-[20px] text-white">Gemraiders</span>
+            <span className="display-md text-[20px] text-white">GemRaiders</span>
             <ArrowUpRight className="flip-rtl h-4 w-4 text-white/40 transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
           </span>
         </a>

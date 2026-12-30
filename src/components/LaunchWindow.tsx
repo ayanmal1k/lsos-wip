@@ -3,9 +3,14 @@
 import React from "react";
 import { useI18n } from "@/i18n/context";
 
-const quarters = ["Q1", "Q2", "Q3", "Q4"];
+const quarters = ["Q1", "Q2", "Q3", "Q4", "Q1"];
+const fills: Record<number, string> = {
+  2: "linear-gradient(var(--to-end),#00f4fd,#0590ff)",
+  3: "linear-gradient(var(--to-end),#0590ff,#0569ff)",
+  4: "linear-gradient(var(--to-end),#5922f6,#db15f2)",
+};
 
-/** 2027 timeline with the Q3 / Q4 mainnet window lit. Replaces the old countdown. */
+/** 2027 through Q1 2028: public testnet in Q3 / Q4, then mainnet. */
 export default function LaunchWindow() {
   const { d } = useI18n();
   return (
@@ -26,21 +31,18 @@ export default function LaunchWindow() {
               <span className="h-1.5 w-1.5 rounded-full bg-solana-cyan" />
               {d.window.now}
             </div>
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-5 gap-1.5">
               {quarters.map((q, i) => {
-                const lit = i >= 2;
+                const lit = i in fills;
                 return (
-                  <div key={q} className="relative">
+                  <div key={i} className="relative">
                     <div className="relative h-14 overflow-hidden rounded-lg bg-white/[0.04] sm:h-16">
                       {lit && (
                         <div
                           data-fill
                           className="absolute inset-0 origin-left"
                           style={{
-                            background:
-                              i === 2
-                                ? "linear-gradient(var(--to-end),#00f4fd,#0569ff)"
-                                : "linear-gradient(var(--to-end),#5922f6,#db15f2)",
+                            background: fills[i],
                           }}
                         />
                       )}
@@ -56,12 +58,12 @@ export default function LaunchWindow() {
                 );
               })}
             </div>
-            <div className="mt-3 grid grid-cols-4 gap-1.5 text-[12px] text-white/40">
-              {d.window.months.map((m, i) => (
-                <span key={m} className={i === 2 ? "text-white/70" : i === 3 ? "text-end" : undefined}>
-                  {m}
-                </span>
-              ))}
+            <div className="mt-3 grid grid-cols-5 gap-1.5 text-[12px] leading-snug text-white/40">
+              <span className="col-span-2">2027</span>
+              <span className="col-span-2 pe-2 text-white/75">{d.window.testnet}</span>
+              <span className="text-white">
+                {d.window.mainnet} <bdi>2028</bdi>
+              </span>
             </div>
           </div>
         </div>

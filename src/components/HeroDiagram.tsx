@@ -218,11 +218,11 @@ export default function HeroDiagram() {
 
             <T max={230} x="356" y="358" textAnchor="end" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily={sans}>{r.pool}</T>
             <T max={230} x="356" y="375" textAnchor="end" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily={mono}>{r.poolSub}</T>
-            <g transform="translate(262 386)">
-              <rect width="94" height="18" rx="9" fill="rgba(62,232,166,0.12)" stroke="rgba(62,232,166,0.35)" />
+            <g transform="translate(246 386)">
+              <rect width="110" height="18" rx="9" fill="rgba(62,232,166,0.12)" stroke="rgba(62,232,166,0.35)" />
               <path d="M9 9.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#3ee8a6" strokeWidth="1.3" fill="none" />
               <rect x="7.5" y="9" width="8" height="5.5" rx="1.2" fill="#3ee8a6" />
-              <T max={68} x="21" y="12.8" fill="#3ee8a6" fontSize="9.5" fontFamily={mono}>{r.lp}</T>
+              <T max={84} x="21" y="12.8" fill="#3ee8a6" fontSize="9.5" fontFamily={mono}>{r.lp}</T>
             </g>
 
             {/* Readout */}

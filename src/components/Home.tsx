@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandMarquee from "@/components/BrandMarquee";
 import GenesisOffer from "@/components/GenesisOffer";
+import LaunchModes from "./LaunchModes";
 import Protections from "@/components/Protections";
 import ProtocolScroll from "@/components/ProtocolScroll";
 import SafetyVerifier from "@/components/SafetyVerifier";
@@ -32,6 +33,7 @@ export default function Home({ locale, dict }: { locale: Locale; dict: Dict }) {
       <main className="flex-1">
         <Hero onOpenModal={() => setIsModalOpen(true)} />
         <BrandMarquee />
+        <LaunchModes />
         <Protections />
         <ProtocolScroll />
         <GenesisOffer onOpenModal={() => setIsModalOpen(true)} />

@@ -65,12 +65,17 @@ export default function GSAPScrollController() {
       ScrollTrigger.batch('[data-reveal="fade"]', {
         start: "top 88%",
         once: true,
-        onEnter: (batch) =>
+        onEnter: (batch) => {
+          // After a jump (menu link, reload) the batch holds every block that was
+          // skipped. Those stay visible; only what is on screen animates.
+          const onScreen = batch.filter((el) => el.getBoundingClientRect().bottom > 0);
+          if (!onScreen.length) return;
           gsap.fromTo(
-            batch,
+            onScreen,
             { opacity: 0, y: 28 },
             { opacity: 1, y: 0, duration: 0.9, ease, stagger: 0.07, overwrite: true }
-          ),
+          );
+        },
       });
 
       // Count-ups

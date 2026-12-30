@@ -34,7 +34,7 @@ export default function Partner() {
               <span className="h-px w-6 sol-fill sm:w-10" />
             </span>
             <span className="grid h-24 w-24 place-items-center rounded-[26px] border border-white/10 bg-ink-950/80 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-105 sm:h-32 sm:w-32">
-              <Image src="/gemraiders-logo.png" alt="Gemraiders" width={112} height={112} className="h-16 w-16 sm:h-24 sm:w-24" />
+              <Image src="/gemraiders-logo.png" alt="GemRaiders" width={112} height={112} className="h-16 w-16 sm:h-24 sm:w-24" />
             </span>
           </div>
 

@@ -24,7 +24,7 @@ const base: Metadata = {
   applicationName: "Launch Safe on Solana",
   title: "Launch Safe on Solana (LSOS) | LaunchSafeOnSolana",
   description:
-    "Launch Safe on Solana (LaunchSafeOnSolana / LSOS) — Anti-MEV Solana launchpad with 0.175% pools, Jito bundles & Streamflow locks. Mainnet Q3 / Q4 2027.",
+    "Launch Safe on Solana (LaunchSafeOnSolana / LSOS) — Anti-MEV Solana launchpad with 0.175% pools, Jito bundles & Streamflow locks. Mainnet Q1 2028.",
   keywords: [
     "Launch Safe on Solana",
     "launchsafeonsolana",
@@ -56,7 +56,7 @@ const base: Metadata = {
   openGraph: {
     title: "Launch Safe on Solana (LSOS) — LaunchSafeOnSolana",
     description:
-      "Official coming soon portal for Launch Safe on Solana (launchsafeonsolana.com). Sovereign Anti-MEV Launchpad with Standalone Liquidity Pools & Programmatic Streamflow Locks. Launching Q3 / Q4 2027.",
+      "Official coming soon portal for Launch Safe on Solana (launchsafeonsolana.com). Sovereign Anti-MEV Launchpad with Standalone Liquidity Pools & Programmatic Streamflow Locks. Launching Q1 2028.",
     url: "https://launchsafeonsolana.com",
     siteName: "Launch Safe on Solana (LaunchSafeOnSolana)",
     images: [
@@ -74,7 +74,7 @@ const base: Metadata = {
     card: "summary_large_image",
     title: "Launch Safe on Solana (LSOS) — LaunchSafeOnSolana",
     description:
-      "Sovereign anti-MEV Solana launchpad with standalone 0.175% pools, private Jito bundles, and programmatic Streamflow locks. Mainnet Q3 / Q4 2027.",
+      "Sovereign anti-MEV Solana launchpad with standalone 0.175% pools, private Jito bundles, and programmatic Streamflow locks. Mainnet Q1 2028.",
     site: "@LSOS2026",
     creator: "@LSOS2026",
     images: ["/lsos with icon-big.png"],
@@ -127,7 +127,7 @@ const graph = {
       name: "Launch Safe on Solana",
       alternateName: ["LaunchSafeOnSolana", "LSOS"],
       description:
-        "Official coming soon site for Launch Safe on Solana (LSOS) — sovereign anti-MEV Solana launchpad launching on mainnet in Q3 / Q4 2027.",
+        "Official coming soon site for Launch Safe on Solana (LSOS) — sovereign anti-MEV Solana launchpad launching on mainnet in Q1 2028.",
       publisher: {
         "@id": "https://launchsafeonsolana.com/#organization",
       },
@@ -153,7 +153,7 @@ const englishFaq = {
       name: "What is Launch Safe on Solana (LaunchSafeOnSolana / LSOS)?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Launch Safe on Solana (LSOS, available at launchsafeonsolana.com) is a sovereign anti-MEV Solana launchpad launching on mainnet in Q3 / Q4 2027. It provides standalone 0.175% liquidity pools, private Jito validator bundles, programmatic Streamflow locks, and on-chain Anti-Clone Ticker Protection.",
+        text: "Launch Safe on Solana (LSOS, available at launchsafeonsolana.com) is a sovereign anti-MEV Solana launchpad launching on mainnet in Q1 2028. It provides standalone 0.175% liquidity pools, private Jito validator bundles, programmatic Streamflow locks, and on-chain Anti-Clone Ticker Protection.",
       },
     },
     {
@@ -185,7 +185,7 @@ const englishFaq = {
       name: "Why does LSOS use standalone liquidity pools with a 0.175% fee?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "LSOS launches 4 dedicated liquidity pools with MM volume bots (SOL, USDC, Base and BNB Chain), each with a flat 0.175% transaction fee, leaving 99.825% of trading volume inside the project's pool.",
+        text: "LSOS launches 4 dedicated liquidity pools with an Automated Liquidity Engine (SOL, USDC, Base and BNB Chain), each with a flat 0.175% transaction fee, leaving 99.825% of trading volume inside the project's pool.",
       },
     },
     {
@@ -193,7 +193,15 @@ const englishFaq = {
       name: "How do Streamflow locks and private Jito bundles protect investors?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Private Jito validator bundles: deployments bypass the public Solana mempool, so frontrunning and sandwich bots never see them in block 0. Streamflow locks: 70% of raised liquidity is locked forever when the pool is created, team tokens are locked for 1 full year, and every other tokenomics allocation vests on Streamflow. LSOS's own 1.5% fair launch / 7% presale fee tokens are locked for 1 full year on Streamflow, so LSOS can never dump on the chart.",
+        text: "Private Jito validator bundles: deployments bypass the public Solana mempool, so frontrunning and sandwich bots never see them in block 0. Streamflow locks: 70% of the presale funds go into the LP and 100% of the LP is locked forever. The other 30% vests to the team over 3 months. Team tokens are locked for 1 full year, and every other tokenomics allocation vests on Streamflow. LSOS's own 1.5% fair launch / 7% presale fee tokens are locked for 1 full year on Streamflow, so LSOS can never dump on the chart.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between a presale and a fair launch?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Fair launch: you set the tokenomics, choose a launch time and a pool (SOL, USDC, Base or BNB Chain), then fund the pool with your tokens and at least $2,500 in that pool's currency. There is no presale round, and the LSOS token fee is 1.5%. Presale: buyers fund the launch first, with a softcap, a hardcap and a maximum of 60 days. 70% of the raise goes into the pool and 30% vests to the team over 3 months. The LSOS token fee is 7%. In both cases LSOS takes 0% of the funds, team tokens are locked for 1 year and every other allocation vests.",
       },
     },
     {

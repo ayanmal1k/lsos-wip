@@ -140,7 +140,7 @@ A full-width two-line headline ("Launch [pill] safe / on Solana.") with the seco
 The giant "LSOS" is an SVG text filled with a 25% Solana gradient. On hover, a full-strength Solana spotlight follows the pointer across the letters. (Built as SVG fills, because CSS `background-clip: text` failed to paint reliably here.)
 
 ### Navigation
-A thin status strip ("Devnet sandbox · … · Mainnet Q3 / Q4 2027" and "0 / 10 Genesis slots") above a bar with the wordmark, text links, X and Telegram icons and the apply button. On mobile, a full-screen menu with large display-md links that stagger in; Escape closes it.
+A thin status strip ("Devnet sandbox · … · Mainnet Q1 2028" and "0 / 10 Genesis slots") above a bar with the wordmark, text links, X and Telegram icons and the apply button. On mobile, a full-screen menu with large display-md links that stagger in; Escape closes it.
 
 ### Diagrams and scenes
 SVG graphics built in code (`HeroDiagram`, `ProtocolScenes`, `LaunchWindow`): nodes are rounded rectangles with mono labels, routes are dashed lines that flow, Solana gradients use per-instance IDs (`useId`). Every illustrative value is labelled as an example.
